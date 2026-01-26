@@ -1,6 +1,5 @@
 import ftms from '@/utils/ftms/ftms.js'
 import store from '@/store/index.js'
-import setMCUCommandDeviceInfo from "./ftms/command/setMCUCommandDeviceInfo";
 
 // 初始化蓝牙模块
 async function searchDevice() {
@@ -57,24 +56,28 @@ function onBluetoothDeviceFound() {
 // 连接设备
 async function linkDevice(device) {
 
-
-    await new Promise((resolve) => setTimeout(resolve, 200))
+    await new Promise((resolve) => setTimeout(resolve, 300))
     uni.createBLEConnection({
         deviceId: device.deviceId,
         success: async (res) => {
             store.commit('setLinkedDevice', device)
-            await new Promise((resolve) => setTimeout(resolve, 200))
+            await new Promise((resolve) => setTimeout(resolve, 600))
             // 设置蓝牙最大传输单元
-            uni.setBLEMTU({
-                deviceId: device.deviceId,
-                mtu: 64, // 接受 发送包的最大长度
-                success: (res) => {
-                    console.log('set MUT success', res)
-                }, fail: (res) => {
-                    console.error('set MUT fail', res)
-                },
-            })
-            await new Promise((resolve) => setTimeout(resolve, 200))
+
+            for (var i = 0; i < 3; i++) {
+                uni.setBLEMTU({
+                    deviceId: device.deviceId,
+                    mtu: 40, // 接受 发送包的最大长度
+                    success: (res) => {
+                        console.log('set MUT success', res)
+                    }, fail: (res) => {
+                        console.error('set MUT fail', res)
+                    },
+                })
+            }
+
+
+            await new Promise((resolve) => setTimeout(resolve, 300))
             // 监听连接状态变化
             onBLEConnectionStateChange()
             // 通过deviceId获取到蓝牙设备所有服务
@@ -86,82 +89,82 @@ async function linkDevice(device) {
                         ftms.chooseDeviceService(device, res.services)
                         switch (device.type.name) {
                             case ftms.common.allFitnessMachineType.treadmill.name:
-                                await new Promise((resolve) => setTimeout(resolve, 200))
+                                await new Promise((resolve) => setTimeout(resolve, 300))
                                 ftms.setMCUCommand.sendFitnessMachineFeatureRequest(device)
-                                await new Promise((resolve) => setTimeout(resolve, 200))
+                                await new Promise((resolve) => setTimeout(resolve, 300))
                                 ftms.setMCUCommand.sendTrainingStatusRequest(device)
-                                await new Promise((resolve) => setTimeout(resolve, 200))
+                                await new Promise((resolve) => setTimeout(resolve, 300))
                                 ftms.setMCUCommand.sendSupportedSpeedRangeRequest(device)
-                                await new Promise((resolve) => setTimeout(resolve, 200))
+                                await new Promise((resolve) => setTimeout(resolve, 300))
                                 ftms.setMCUCommand.sendSupportedInclinationRangeRequest(device)
-                                await new Promise((resolve) => setTimeout(resolve, 200))
+                                await new Promise((resolve) => setTimeout(resolve, 300))
                                 ftms.setMCUCommand.sendSupportedHeartRateRangeRequest(device)
-                                await new Promise((resolve) => setTimeout(resolve, 200))
+                                await new Promise((resolve) => setTimeout(resolve, 300))
                                 break
                             case ftms.common.allFitnessMachineType.indoorBike.name:
-                                await new Promise((resolve) => setTimeout(resolve, 200))
+                                await new Promise((resolve) => setTimeout(resolve, 300))
                                 ftms.setMCUCommand.sendFitnessMachineFeatureRequest(device)
-                                await new Promise((resolve) => setTimeout(resolve, 200))
+                                await new Promise((resolve) => setTimeout(resolve, 300))
                                 ftms.setMCUCommand.sendTrainingStatusRequest(device)
-                                await new Promise((resolve) => setTimeout(resolve, 200))
+                                await new Promise((resolve) => setTimeout(resolve, 300))
                                 ftms.setMCUCommand.sendSupportedSpeedRangeRequest(device)
-                                await new Promise((resolve) => setTimeout(resolve, 200))
+                                await new Promise((resolve) => setTimeout(resolve, 300))
                                 ftms.setMCUCommand
                                     .sendSupportedResistanceLevelRangeRequest(device)
-                                await new Promise((resolve) => setTimeout(resolve, 200))
+                                await new Promise((resolve) => setTimeout(resolve, 300))
                                 ftms.setMCUCommand.sendSupportedPowerRangeRequest(device)
-                                await new Promise((resolve) => setTimeout(resolve, 200))
+                                await new Promise((resolve) => setTimeout(resolve, 300))
                                 ftms.setMCUCommand.sendSupportedHeartRateRangeRequest(device)
-                                await new Promise((resolve) => setTimeout(resolve, 200))
+                                await new Promise((resolve) => setTimeout(resolve, 300))
                                 break
                             case ftms.common.allFitnessMachineType.crossTrainer.name:
-                                await new Promise((resolve) => setTimeout(resolve, 200))
+                                await new Promise((resolve) => setTimeout(resolve, 300))
                                 ftms.setMCUCommand.sendFitnessMachineFeatureRequest(device)
-                                await new Promise((resolve) => setTimeout(resolve, 200))
+                                await new Promise((resolve) => setTimeout(resolve, 300))
                                 ftms.setMCUCommand.sendTrainingStatusRequest(device)
-                                await new Promise((resolve) => setTimeout(resolve, 200))
+                                await new Promise((resolve) => setTimeout(resolve, 300))
                                 ftms.setMCUCommand
                                     .sendSupportedResistanceLevelRangeRequest(device)
-                                await new Promise((resolve) => setTimeout(resolve, 200))
+                                await new Promise((resolve) => setTimeout(resolve, 300))
                                 ftms.setMCUCommand.sendSupportedHeartRateRangeRequest(device)
-                                await new Promise((resolve) => setTimeout(resolve, 200))
+                                await new Promise((resolve) => setTimeout(resolve, 300))
                                 break
                             case ftms.common.allFitnessMachineType.rower.name:
-                                await new Promise((resolve) => setTimeout(resolve, 200))
+                                await new Promise((resolve) => setTimeout(resolve, 300))
                                 ftms.setMCUCommand.sendFitnessMachineFeatureRequest(device)
-                                await new Promise((resolve) => setTimeout(resolve, 200))
+                                await new Promise((resolve) => setTimeout(resolve, 300))
                                 ftms.setMCUCommand.sendTrainingStatusRequest(device)
-                                await new Promise((resolve) => setTimeout(resolve, 200))
+                                await new Promise((resolve) => setTimeout(resolve, 300))
                                 ftms.setMCUCommand
                                     .sendSupportedResistanceLevelRangeRequest(device)
-                                await new Promise((resolve) => setTimeout(resolve, 200))
+                                await new Promise((resolve) => setTimeout(resolve, 300))
                                 ftms.setMCUCommand.sendSupportedPowerRangeRequest(device)
-                                await new Promise((resolve) => setTimeout(resolve, 200))
+                                await new Promise((resolve) => setTimeout(resolve, 300))
                                 ftms.setMCUCommand.sendSupportedHeartRateRangeRequest(device)
-                                await new Promise((resolve) => setTimeout(resolve, 200))
+                                await new Promise((resolve) => setTimeout(resolve, 300))
                                 break
                         }
 
                         ftms.setMCUCommandDeviceInfo.sendManufacturerNameRequest(device)
-                        await new Promise((resolve) => setTimeout(resolve, 200))
+                        await new Promise((resolve) => setTimeout(resolve, 300))
 
                         ftms.setMCUCommandDeviceInfo.sendModelNumberRequest(device)
-                        await new Promise((resolve) => setTimeout(resolve, 200))
+                        await new Promise((resolve) => setTimeout(resolve, 300))
 
                         ftms.setMCUCommandDeviceInfo.sendSerialNumberRequest(device)
-                        await new Promise((resolve) => setTimeout(resolve, 200))
+                        await new Promise((resolve) => setTimeout(resolve, 300))
 
                         ftms.setMCUCommandDeviceInfo.sendHardwareRevisionRequest(device)
-                        await new Promise((resolve) => setTimeout(resolve, 200))
+                        await new Promise((resolve) => setTimeout(resolve, 300))
 
                         ftms.setMCUCommandDeviceInfo.sendFirmwareRevisionRequest(device)
-                        await new Promise((resolve) => setTimeout(resolve, 200))
+                        await new Promise((resolve) => setTimeout(resolve, 300))
 
                         ftms.setMCUCommandDeviceInfo.sendSoftwareRevisionRequest(device)
-                        await new Promise((resolve) => setTimeout(resolve, 200))
+                        await new Promise((resolve) => setTimeout(resolve, 300))
 
                         ftms.setMCUCommandDeviceInfo.sendSystemIDRequest(device)
-                        await new Promise((resolve) => setTimeout(resolve, 200))
+                        await new Promise((resolve) => setTimeout(resolve, 300))
 
                     }
                 }, fail: (res) => {

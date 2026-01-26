@@ -250,7 +250,7 @@
 </template>
 
 <script>
-import {mapState, mapMutations} from 'vuex'
+import {mapState} from 'vuex'
 import ftms from '@/utils/ftms/ftms.js'
 
 export default {
@@ -273,6 +273,12 @@ export default {
       currentInclination: 1,
       currentResistanceLevel: 1,
       currentPower: 1,
+
+
+      targetSpeed: 1,
+      targetInclination: 1,
+      targetResistanceLevel: 1,
+      targetPower: 1,
 
       minimumSpeedIncrement: 0.1,
       minimumInclinationIncrement: 0.1,
@@ -336,8 +342,16 @@ export default {
       this.supportedResistanceLevelRangeInfo = device.supportedResistanceLevelRange || {}
 
       this.currentSpeed = device.supportedSpeedRange?.minimumSpeed || 1;
+      this.targetSpeed = device.supportedSpeedRange?.minimumSpeed || 1;
+
       this.currentInclination = device.supportedInclinationRange?.minimumInclination || 1;
+      this.targetInclination = device.supportedInclinationRange?.minimumInclination || 1;
+
       this.currentResistanceLevel = device.supportedResistanceLevelRange?.minimumResistance || 1;
+      this.targetResistanceLevel = device.supportedResistanceLevelRange?.minimumResistance || 1;
+
+      this.currentPower = device.supportedPowerRange?.minimumPower || 1;
+      this.targetPower = device.supportedPowerRange?.minimumPower || 1;
 
       this.minimumSpeedIncrement = device.supportedSpeedRange?.minimumIncrement || 0.1;
       this.minimumInclinationIncrement = device.supportedInclinationRange?.minimumIncrement || 0.1;
@@ -402,27 +416,27 @@ export default {
     subController(type) {
       switch (type) {
         case 'speed':
-          this.currentSpeed = this.currentSpeed - this.minimumSpeedIncrement;
-          this.currentSpeed = this.currentSpeed.toFixed(2) * 1
-          ftms.setMCUCommand.setSpeed(this.linkedDevice, this.currentSpeed)
+          this.targetSpeed = this.targetSpeed - this.minimumSpeedIncrement;
+          this.targetSpeed = this.targetSpeed.toFixed(2) * 1
+          ftms.setMCUCommand.setSpeed(this.linkedDevice, this.targetSpeed)
           break;
 
         case 'inclination':
-          this.currentInclination = this.currentInclination - this.minimumInclinationIncrement;
-          this.currentInclination = this.currentInclination.toFixed(2) * 1
-          ftms.setMCUCommand.setInclination(this.linkedDevice, this.currentInclination)
+          this.targetInclination = this.targetInclination - this.minimumInclinationIncrement;
+          this.targetInclination = this.targetInclination.toFixed(2) * 1
+          ftms.setMCUCommand.setInclination(this.linkedDevice, this.targetInclination)
           break;
 
         case 'resistanceLevel':
-          this.currentResistanceLevel = this.currentResistanceLevel - this.minimumResistanceLevelIncrement;
-          this.currentResistanceLevel = this.currentResistanceLevel.toFixed(2) * 1
-          ftms.setMCUCommand.setResistance(this.linkedDevice, this.currentResistanceLevel)
+          this.targetResistanceLevel = this.targetResistanceLevel - this.minimumResistanceLevelIncrement;
+          this.targetResistanceLevel = this.targetResistanceLevel.toFixed(2) * 1
+          ftms.setMCUCommand.setResistance(this.linkedDevice, this.targetResistanceLevel)
           break;
 
         case 'power':
-          this.currentPower = this.currentPower - this.minimumPower;
-          this.currentPower = this.currentPower.toFixed(2) * 1
-          ftms.setMCUCommand.setPower(this.linkedDevice, this.currentInclination)
+          this.targetPower = this.targetPower - this.targetPower;
+          this.targetPower = this.targetPower.toFixed(2) * 1
+          ftms.setMCUCommand.setPower(this.linkedDevice, this.targetPower)
           break;
         default:
           return null; // 无附加参数

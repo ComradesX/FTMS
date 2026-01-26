@@ -24,9 +24,7 @@ async function chooseDeviceService(device, services) {
             await delay(100); // 再次延迟 0.1
 
             uni.getBLEDeviceCharacteristics({
-                deviceId: device.deviceId,
-                serviceId: service.uuid,
-                success: res => {
+                deviceId: device.deviceId, serviceId: service.uuid, success: res => {
                     console.log('获取服务特征值成功', res)
                     chooseFitnessMachineNotifyCharacteristic(device, res.characteristics)
                 }, fail: res => {
@@ -40,9 +38,7 @@ async function chooseDeviceService(device, services) {
             await delay(100); // 再次延迟 0.1
 
             uni.getBLEDeviceCharacteristics({
-                deviceId: device.deviceId,
-                serviceId: service.uuid,
-                success: res => {
+                deviceId: device.deviceId, serviceId: service.uuid, success: res => {
                     console.log('获取服务特征值成功', res)
                     chooseDeviceInfoNotifyCharacteristic(device, res.characteristics)
                 }, fail: res => {
@@ -65,16 +61,16 @@ async function chooseFitnessMachineNotifyCharacteristic(device, characteristicIn
 
     switch (device.type.name) {
         case common.allFitnessMachineType.treadmill.name:
-            let notifyTreadmillCharacteristicInfos = characteristicInfos.filter(characteristic => common.treadmillCharacteristics.some(treadmillChar => treadmillChar.uuid === characteristic.uuid));
-            // let notifyTreadmillCharacteristicInfos = characteristicInfos.filter(characteristic => characteristic.properties.notify && common.treadmillCharacteristics.some(treadmillChar => treadmillChar.uuid === characteristic.uuid));
+            // let notifyTreadmillCharacteristicInfos = characteristicInfos.filter(characteristic => common.treadmillCharacteristics.some(treadmillChar => treadmillChar.uuid === characteristic.uuid));
+            let notifyTreadmillCharacteristicInfos = characteristicInfos.filter(characteristic => characteristic.properties.notify && common.treadmillCharacteristics.some(treadmillChar => treadmillChar.uuid === characteristic.uuid));
             for (const characteristicInfo of notifyTreadmillCharacteristicInfos) {
                 await delay(100)
                 common.notifyBLECharacteristicValueChange(device.deviceId, common.fitnessMachine.ftms.primary, characteristicInfo.uuid)
             }
             break;
         case common.allFitnessMachineType.crossTrainer.name:
-            let notifyCrossTrainerCharacteristicInfos = characteristicInfos.filter(characteristic => common.crossTrainerCharacteristics.some(crossTrainerChar => crossTrainerChar.uuid === characteristic.uuid));
-            // let notifyCrossTrainerCharacteristicInfos = characteristicInfos.filter(characteristic => characteristic.properties.notify && common.crossTrainerCharacteristics.some(crossTrainerChar => crossTrainerChar.uuid === characteristic.uuid));
+            // let notifyCrossTrainerCharacteristicInfos = characteristicInfos.filter(characteristic => common.crossTrainerCharacteristics.some(crossTrainerChar => crossTrainerChar.uuid === characteristic.uuid));
+            let notifyCrossTrainerCharacteristicInfos = characteristicInfos.filter(characteristic => characteristic.properties.notify && common.crossTrainerCharacteristics.some(crossTrainerChar => crossTrainerChar.uuid === characteristic.uuid));
             for (const characteristicInfo of notifyCrossTrainerCharacteristicInfos) {
                 await delay(100)
                 common.notifyBLECharacteristicValueChange(device.deviceId, common.fitnessMachine.ftms.primary, characteristicInfo.uuid)
@@ -82,8 +78,8 @@ async function chooseFitnessMachineNotifyCharacteristic(device, characteristicIn
             break;
         case common.allFitnessMachineType.rower.name:
 
-            let notifyRowerCharacteristicInfos = characteristicInfos.filter(characteristic => common.rowerCharacteristics.some(rowerTrainerChar => rowerTrainerChar.uuid === characteristic.uuid));
-            // let notifyRowerCharacteristicInfos = characteristicInfos.filter(characteristic => characteristic.properties.notify && common.rowerCharacteristics.some(rowerTrainerChar => rowerTrainerChar.uuid === characteristic.uuid));
+            // let notifyRowerCharacteristicInfos = characteristicInfos.filter(characteristic => common.rowerCharacteristics.some(rowerTrainerChar => rowerTrainerChar.uuid === characteristic.uuid));
+            let notifyRowerCharacteristicInfos = characteristicInfos.filter(characteristic => characteristic.properties.notify && common.rowerCharacteristics.some(rowerTrainerChar => rowerTrainerChar.uuid === characteristic.uuid));
             for (const characteristicInfo of notifyRowerCharacteristicInfos) {
                 await delay(100)
                 common.notifyBLECharacteristicValueChange(device.deviceId, common.fitnessMachine.ftms.primary, characteristicInfo.uuid)
@@ -91,7 +87,7 @@ async function chooseFitnessMachineNotifyCharacteristic(device, characteristicIn
             break;
         case common.allFitnessMachineType.indoorBike.name:
 
-            let notifyIndoorBikeCharacteristicInfos = characteristicInfos.filter(characteristic => common.bikeCharacteristics.some(indoorBikeTrainerChar => indoorBikeTrainerChar.uuid === characteristic.uuid));
+            let notifyIndoorBikeCharacteristicInfos = characteristicInfos.filter(characteristic => characteristic.properties.notify && common.bikeCharacteristics.some(indoorBikeTrainerChar => indoorBikeTrainerChar.uuid === characteristic.uuid));
             for (const characteristicInfo of notifyIndoorBikeCharacteristicInfos) {
                 await delay(100)
                 common.notifyBLECharacteristicValueChange(device.deviceId, common.fitnessMachine.ftms.primary, characteristicInfo.uuid)
@@ -118,20 +114,13 @@ async function chooseDeviceInfoNotifyCharacteristic(device, characteristicInfos)
         common.fitnessMachine.deviceInfo.hardwareRevisionString,
         common.fitnessMachine.deviceInfo.firmwareRevisionString,
         common.fitnessMachine.deviceInfo.softwareRevisionString,
-        common.fitnessMachine.deviceInfo.systemID
-    ];
+        common.fitnessMachine.deviceInfo.systemID];
     // 过滤：1. 特性需支持notify；2. 特性UUID需在deviceInfo特征列表中
-    const notifyCharacteristicInfos = characteristicInfos.filter(characteristic =>
-        // characteristic.properties.notify &&
-        deviceInfoCharacteristics.some(deviceChar => deviceChar.uuid === characteristic.uuid)
-    );
+    const notifyCharacteristicInfos = characteristicInfos.filter(characteristic => // characteristic.properties.notify &&
+        characteristic.properties.notify && deviceInfoCharacteristics.some(deviceChar => deviceChar.uuid === characteristic.uuid));
     // 遍历并订阅通知
     for (const characteristicInfo of notifyCharacteristicInfos) {
-        common.notifyBLECharacteristicValueChange(
-            device.deviceId,
-            fitnessMachine.deviceInfo.primary,
-            characteristicInfo.uuid
-        );
+        common.notifyBLECharacteristicValueChange(device.deviceId, common.fitnessMachine.deviceInfo.primary, characteristicInfo.uuid);
         await delay(100); // 延迟避免请求过快
     }
 }
@@ -149,6 +138,12 @@ function analysisDataAllCharacteristic(characteristicInfo) {
 
 
 export default {
-    protocol, broadcast, setMCUCommand,setMCUCommandDeviceInfo, chooseDeviceService, analysisDataAllCharacteristic, common
+    protocol,
+    broadcast,
+    setMCUCommand,
+    setMCUCommandDeviceInfo,
+    chooseDeviceService,
+    analysisDataAllCharacteristic,
+    common
 
 }

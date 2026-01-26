@@ -3,8 +3,7 @@
 
 
     <scroll-view class="deviceListScroll" scroll-y="true"
-                 @scrolltoupper="upper"
-                 @scrolltolower="lower" @scroll="scroll">
+                 @scroll="scroll">
 
 
       <view class="deviceItem" v-for="(device, index) in searchDeviceList" :key="index">
@@ -79,6 +78,7 @@ export default {
       console.log('scroll')
     },
     linkDevice(device) {
+
       bluetooth.linkDevice(device);
       //在起始页面跳转到test.vue页面并传递参数
       uni.navigateTo({
